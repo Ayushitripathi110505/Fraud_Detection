@@ -1,0 +1,8 @@
+venv/
+fraud_env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.csv   
+outputs/
