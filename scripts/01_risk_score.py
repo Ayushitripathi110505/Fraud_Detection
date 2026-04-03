@@ -1,6 +1,9 @@
 import pandas as pd
 import os
+
+# Ensure outputs folder exists
 os.makedirs("../outputs", exist_ok=True)
+
 # Load transactions and user mapping
 txn = pd.read_csv("data/transactions.csv")
 user_txn = pd.read_csv("data/user_txn.csv")  # must contain txn_id,user_id
@@ -25,6 +28,6 @@ txn['prev_time'] = txn.groupby('user_id')['time'].shift(1)
 txn['diff_min'] = (txn['time'] - txn['prev_time']).dt.total_seconds() / 60
 txn.loc[txn['diff_min'] <= 5, 'risk_score'] += 1
 
-# Save output
-txn[['txn_id', 'user_id','amount', 'risk_score']].to_csv("../outputs/transactions_with_risk.csv", index=False)
-print("✅ Risk scores calculated")
+# Save output (keep amount for ML)
+txn.to_csv("../outputs/transactions_with_risk.csv", index=False)
+print("✅ Risk scores calculated - transactions_with_risk.csv ready")
